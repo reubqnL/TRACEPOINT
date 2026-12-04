@@ -1,0 +1,27 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const electron_1 = require("electron");
+// This script is sandboxed: it can't require() local files, so only *types*
+// are imported above (erased at compile time) and channel names are written
+// as literals. `IpcChannel` makes the compiler reject any that don't match
+// shared/ipc.ts.
+const invoke = (channel, ...args) => electron_1.ipcRenderer.invoke(channel, ...args);
+const api = {
+    platform: process.platform,
+    investigations: {
+        create: (input) => invoke("investigations:create", input),
+        list: () => invoke("investigations:list"),
+        get: (id) => invoke("investigations:get", id),
+        update: (id, patch) => invoke("investigations:update", id, patch),
+        delete: (id) => invoke("investigations:delete", id),
+    },
+    search: {
+        providers: () => invoke("search:providers"),
+        run: (request) => invoke("search:run", request),
+        cancel: (searchId) => invoke("search:cancel", searchId),
+    },
+    openProfile: (url) => invoke("app:open-profile", url),
+};
+// Only this narrow, typed object is exposed. ipcRenderer itself never reaches the page.
+electron_1.contextBridge.exposeInMainWorld("tracepoint", api);
+//# sourceMappingURL=preload.js.map

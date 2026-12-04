@@ -1,0 +1,1 @@
+{"version":3,"file":"schema.js","sourceRoot":"","sources":["../../../electron/database/schema.ts"],"names":[],"mappings":";;;AAmBa,QAAA,UAAU,GAAyB;IAC5C;QACI,OAAO,EAAE,CAAC;QACV,IAAI,EAAE,uBAAuB;QAC7B,GAAG,EAAE;;;;;;;;;;;;;;;;;;SAkBJ;KACJ;CACJ,CAAC;AAEW,QAAA,qBAAqB,GAAG,QAAA,UAAU,CAAC,QAAA,UAAU,CAAC,MAAM,GAAG,CAAC,CAAC,CAAC,OAAO,CAAC"}
